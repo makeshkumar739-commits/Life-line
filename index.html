@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink | Blood Donation Portal</title>
+<style>
+:root{--red:#c91f3a;--deep:#95152b;--ink:#18212f;--muted:#667085;--bg:#f7f8fb;--line:#e7eaf0;--white:#fff;--green:#138a55}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1160px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px;color:var(--red)}.drop{width:36px;height:36px;background:#fff0f2;border-radius:12px;display:grid;place-items:center;font-size:21px}.nav small{color:var(--muted)}
+main{max-width:1160px;margin:28px auto;padding:0 22px}.hero{background:linear-gradient(120deg,#9e142b,#df304b);color:#fff;border-radius:24px;padding:38px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;box-shadow:0 16px 40px #a51b3022}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.08;margin:0 0 12px}.hero p{color:#ffe8ec;max-width:600px;line-height:1.65}.hero-art{text-align:center;font-size:100px;filter:drop-shadow(0 10px 10px #5d071b55)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button,.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:var(--red);color:#fff}.primary:hover{background:var(--deep);transform:translateY(-2px)}.light{background:#fff;color:var(--red)}.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.danger{background:#fff0f2;color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #17203308}.card h3{margin:0 0 8px}.muted{color:var(--muted);font-size:14px;line-height:1.55}.section{margin:28px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h2{margin:0;font-size:24px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:13px;font-weight:750;color:#475467}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #d9dee8;border-radius:11px;background:#fff;font:inherit;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #c91f3a16}
+.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{background:#fff;border:1px solid var(--line);color:var(--muted)}.tab.active{background:#fff0f2;color:var(--red);border-color:#ffd0d8}
+.blood-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.blood{padding:15px;border-radius:13px;background:#fff5f6;border:1px solid #ffdee3;text-align:center}.blood b{display:block;color:var(--red);font-size:23px}.blood span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}.table-wrap{overflow:auto}
+.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#fff0f2;color:var(--red);font-size:12px;font-weight:750}.status{background:#fff7e6;color:#9a6500}.success{background:#eaf8f0;color:#137448}
+.notice{padding:12px 14px;background:#fff8e8;border:1px solid #f4dfad;color:#76551b;border-radius:12px;font-size:13px;line-height:1.5;margin:12px 0}.toast{position:fixed;right:20px;bottom:20px;background:#18212f;color:white;padding:13px 17px;border-radius:12px;box-shadow:0 8px 30px #0003;z-index:10;max-width:90vw}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:27px}.hero-art{display:none}.cards{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.blood-grid{grid-template-columns:repeat(2,1fr)}.nav small{display:none}main{padding:0 14px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand"><span class="drop">🩸</span> LifeLink</div><small>Blood Donation Management Portal</small><div class="actions" style="margin:0"><button class="outline" onclick="showAuth('admin')">Admin Login</button><button class="primary" onclick="showAuth('donor')">Donor Login</button></div></div></header>
+<main>
+<section id="home">
+ <div class="hero"><div><div class="pill" style="background:#ffffff22;color:white">DONATE BLOOD · SAVE LIVES</div><h1>ஒரு துளி இரத்தம்,<br>ஒரு உயிரைக் காப்பாற்றும்.</h1><p>LifeLink blood donation portal. Admin மற்றும் Donor என இரண்டு Login options. Donor account உருவாக்கி உங்கள் விவரங்களைப் பதிவு செய்யலாம்.</p><div class="actions"><button class="light" onclick="showAuth('admin')">Admin Login</button><button class="outline" onclick="showAuth('donor')">Donor Login / Register</button></div></div><div class="hero-art">🩸</div></div>
+ <div class="cards"><div class="card"><h3>🧑‍⚕️ Donor Account</h3><p class="muted">Email மூலம் account உருவாக்கி, உங்கள் blood group மற்றும் contact விவரங்களைப் பதிவு செய்யுங்கள்.</p></div><div class="card"><h3>🩸 Donor Registration</h3><p class="muted">Email மூலம் பதிவு செய்து blood group மற்றும் contact விவரங்களைச் சேர்க்கலாம்.</p></div><div class="card"><h3>🛡️ Admin Control</h3><p class="muted">Admin dashboard-ல் blood groups நிர்வகித்து donor மற்றும் request விவரங்களைப் பார்க்கலாம்.</p></div></div>
+ <section class="section"><div class="section-head"><h2>Blood groups</h2><span class="muted">Admin சேர்க்கும் group-கள் இங்கே காட்டப்படும்</span></div><div class="blood-grid" id="publicBlood"></div></section>
+</section>
+
+<section id="auth" class="hidden">
+ <div class="section-head"><div><h2 id="authTitle">Login</h2><p class="muted">உங்கள் account-ல் உள்நுழையுங்கள் அல்லது புதிய account உருவாக்குங்கள்.</p></div><button class="outline" onclick="goHome()">← Home</button></div>
+ <div class="panel" style="max-width:650px;margin:auto">
+  <div class="tabs"><button class="tab active" id="loginTab" onclick="setAuthMode('login')">Login</button><button class="tab" id="signupTab" onclick="setAuthMode('signup')">Create account</button></div>
+  <div class="field"><label>Account type</label><select id="role" onchange="roleChanged()"><option value="admin">Admin</option><option value="donor">Donor</option></select></div>
+  <div class="field"><label>Email address</label><input id="email" type="email" placeholder="name@example.com"></div>
+  <div class="field"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div>
+  <div id="signupFields" class="hidden"><div class="field"><label>Full name</label><input id="fullName" placeholder="Your name"></div><div class="grid2"><div class="field"><label>Mobile number</label><input id="phone" type="tel" placeholder="10-digit mobile"></div><div class="field"><label>City / Area</label><input id="city" placeholder="Your area"></div></div><div class="field" id="groupField"><label>Blood group</label><select id="userGroup"></select></div></div>
+  <button class="primary" style="width:100%" id="authSubmit" onclick="authenticate()">Login</button>
+  <p class="muted" id="authHelp">Admin first time என்றால் Create account தேர்வு செய்து உங்கள் Admin password அமைக்கவும்.</p>
+  <div class="notice" id="adminNotice">Admin email: makeshkumar739@gmail.com. First time? Choose Create account to set up your Admin login in this demo. Production-ல் Firebase Authentication மூலம் பாதுகாக்க வேண்டும்.</div>
+ </div>
+</section>
+
+<section id="dashboard" class="hidden">
+ <div class="section-head"><div><h2 id="dashTitle">Dashboard</h2><p class="muted" id="dashSub"></p></div><button class="outline" onclick="logout()">Logout</button></div>
+ <div id="donorDash" class="hidden">
+  <div class="cards"><div class="card"><h3>My donor profile</h3><div id="myDonor"></div></div><div class="card"><h3>My donation status</h3><p class="muted">Admin உங்கள் profile-ஐ சரிபார்த்து தொடர்பு கொள்வார்.</p></div><div class="card"><h3>Safety</h3><p class="muted">Donation eligibility மற்றும் compatibility-ஐ hospital / blood bank உறுதிப்படுத்த வேண்டும்.</p></div></div>
+ </div>
+ <div id="requesterDash" class="hidden">
+  <div class="panel"><h3>Submit blood request</h3><div class="grid2"><div class="field"><label>Patient name</label><input id="patientName"></div><div class="field"><label>Blood group needed</label><select id="requestGroup"></select></div><div class="field"><label>Units needed</label><input id="units" type="number" min="1" max="10" value="1"></div><div class="field"><label>Hospital / Location</label><input id="hospital"></div><div class="field"><label>Contact mobile</label><input id="requestPhone" type="tel"></div><div class="field"><label>City / Area</label><input id="requestCity"></div></div><button class="primary" onclick="submitRequest()">Submit request</button></div>
+  <div class="section"><h3>My requests</h3><div id="myRequests" class="panel"></div></div>
+ </div>
+ <div id="adminDash" class="hidden">
+  <div class="notice"><b>Demo mode:</b> இந்த HTML Demo-வில் முதல் முறையாக Admin Login → Create account தேர்வு செய்து Admin account அமைக்கலாம். Data இந்த browser-ல் மட்டுமே சேமிக்கப்படும்; உண்மையான பாதுகாப்பான Admin creation/login, multi-device sync மற்றும் email notifications-க்கு Firebase இணைப்பு அவசியம். Demo password-ஐ production-ல் பயன்படுத்த வேண்டாம்.</div>
+  <div class="cards"><div class="card"><p class="muted">Registered accounts</p><h2 id="statUsers">0</h2></div><div class="card"><p class="muted">Blood requests</p><h2 id="statRequests">0</h2></div><div class="card"><p class="muted">Available blood groups</p><h2 id="statGroups">0</h2></div></div>
+  <div class="panel section"><h3>Manage blood groups</h3><div class="grid2"><div class="field"><label>Add blood group</label><select id="newGroup"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div><div class="field"><label>Display note (optional)</label><input id="groupNote" placeholder="e.g. Donors registered"></div></div><button class="primary" onclick="addGroup()">+ Add blood group</button><div id="adminGroups" style="margin-top:15px"></div></div>
+  <div class="panel section"><h3>Donor accounts</h3><div class="table-wrap" id="donorTable"></div></div>
+  <div class="panel section"><h3>Blood requests</h3><div class="table-wrap" id="requestTable"></div></div>
+ </div>
+</section>
+</main>
+<footer>LifeLink · Blood Donation Management Portal · Emergency medical decisions should be handled by a licensed hospital or blood bank.</footer>
+<div id="toast" class="toast hidden"></div>
+<script>
+const ADMIN_EMAIL='makeshkumar739@gmail.com';
+const DEFAULT_GROUPS=['A+','A-','B+','B-','AB+','AB-','O+','O-'];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('ll_'+k))??d}catch{return d}};
+const put=(k,v)=>localStorage.setItem('ll_'+k,JSON.stringify(v));
+let users=get('users',[]), requests=get('requests',[]), groups=get('groups',DEFAULT_GROUPS), current=get('session',null), authMode='login';
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2800)}
+function show(id){['home','auth','dashboard'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+function goHome(){show('home');renderPublic()}
+function showAuth(role){show('auth');if(role)document.getElementById('role').value=role;roleChanged();let firstAdmin=(document.getElementById('role').value==='admin'&&!get('adminAccount',null));setAuthMode(firstAdmin?'signup':'login')}
+function setAuthMode(m){authMode=m;document.getElementById('loginTab').classList.toggle('active',m==='login');document.getElementById('signupTab').classList.toggle('active',m==='signup');document.getElementById('signupFields').classList.toggle('hidden',m!=='signup'||document.getElementById('role').value==='admin');document.getElementById('authTitle').textContent=m==='login'?'Login':'Create account';document.getElementById('authSubmit').textContent=m==='login'?'Login':'Create account';document.getElementById('authHelp').textContent=m==='login'?'Admin first time என்றால் Create account தேர்வு செய்து உங்கள் Admin password அமைக்கவும்.':'Already registered? Select Login.';roleChanged()}
+function roleChanged(){let r=document.getElementById('role').value;document.getElementById('adminNotice').classList.toggle('hidden',r!=='admin');document.getElementById('groupField').classList.toggle('hidden',r!=='donor');document.getElementById('signupFields').classList.toggle('hidden',authMode!=='signup'||r==='admin');fillGroupSelects()}
+function fillGroupSelects(){['userGroup','requestGroup'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=groups.map(g=>`<option>${esc(g)}</option>`).join('')})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function authenticate(){let role=document.getElementById('role').value,email=document.getElementById('email').value.trim().toLowerCase(),pass=document.getElementById('password').value;if(!email||pass.length<6){toast('Valid email மற்றும் குறைந்தது 6-character password உள்ளிடுங்கள்.');return}
+ if(role==='admin'){
+   if(email!==ADMIN_EMAIL){toast('Admin email பொருந்தவில்லை.');return}
+   let adminAccount=get('adminAccount',null);
+   if(!adminAccount){
+     if(authMode!=='signup'){toast('முதலில் Create account மூலம் Admin account உருவாக்குங்கள்.');return}
+     adminAccount={email:ADMIN_EMAIL,password:pass};put('adminAccount',adminAccount);
+     current={email,role:'admin'};put('session',current);toast('Admin account created in this browser demo!');renderDash();return;
+   }
+   if(authMode==='signup'){toast('Admin account ஏற்கனவே உருவாக்கப்பட்டுள்ளது. Login செய்யுங்கள்.');return}
+   if(adminAccount.password!==pass){toast('Admin password தவறு.');return}
+   current={email,role:'admin'};put('session',current);toast('Admin login successful');renderDash();return;
+ }
+ if(authMode==='signup'){let name=document.getElementById('fullName').value.trim(),phone=document.getElementById('phone').value.trim(),city=document.getElementById('city').value.trim();if(!name||!phone||!city){toast('Name, mobile, area நிரப்பவும்.');return}if(users.some(u=>u.email===email)){toast('இந்த email ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.');return}let u={id:Date.now(),name,email,phone,city,role,group:role==='donor'?document.getElementById('userGroup').value:'',password:pass};users.push(u);put('users',users);current={email,role};put('session',current);toast('Account created!');renderDash()}else{let u=users.find(x=>x.email===email&&x.password===pass&&x.role===role);if(!u){toast('Account கிடைக்கவில்லை. Email/password சரிபார்க்கவும்.');return}current={email,role};put('session',current);renderDash()}}
+function renderDash(){show('dashboard');document.getElementById('donorDash').classList.add('hidden');document.getElementById('requesterDash').classList.add('hidden');document.getElementById('adminDash').classList.add('hidden');let r=current.role;document.getElementById('dashTitle').textContent=r==='admin'?'Admin Dashboard':r==='donor'?'Donor Dashboard':'Requester Dashboard';document.getElementById('dashSub').textContent=current.email;if(r==='admin'){document.getElementById('adminDash').classList.remove('hidden');renderAdmin()}else if(r==='donor'){document.getElementById('donorDash').classList.remove('hidden');let u=users.find(x=>x.email===current.email);document.getElementById('myDonor').innerHTML=u?`<b>${esc(u.name)}</b><p class="muted">${esc(u.group)} · ${esc(u.city)}<br>${esc(u.phone)}</p>`:'Profile not found'}else{document.getElementById('requesterDash').classList.remove('hidden');renderMyRequests()}}
+function logout(){current=null;put('session',null);goHome();toast('Logged out')}
+function renderPublic(){document.getElementById('publicBlood').innerHTML=groups.map(g=>`<div class="blood"><b>${esc(g)}</b><span>Blood group</span></div>`).join('');fillGroupSelects()}
+function addGroup(){let g=document.getElementById('newGroup').value;if(groups.includes(g)){toast('இந்த blood group ஏற்கனவே உள்ளது.');return}groups.push(g);put('groups',groups);document.getElementById('groupNote').value='';renderAdmin();renderPublic();toast(g+' added')}
+function renderAdmin(){users=get('users',[]);requests=get('requests',[]);groups=get('groups',DEFAULT_GROUPS);document.getElementById('statUsers').textContent=users.length;document.getElementById('statRequests').textContent=requests.length;document.getElementById('statGroups').textContent=groups.length;document.getElementById('adminGroups').innerHTML=groups.map(g=>`<span class="pill" style="margin:4px">${esc(g)} <a href="#" onclick="removeGroup('${esc(g)}');return false" style="color:inherit">×</a></span>`).join('');document.getElementById('donorTable').innerHTML=table(['Name','Blood','Area','Mobile','Email'],users.filter(u=>u.role==='donor').map(u=>[u.name,u.group,u.city,`<a href="tel:${esc(u.phone)}">${esc(u.phone)}</a>`,u.email]));document.getElementById('requestTable').innerHTML=table(['Patient','Blood','Units','Hospital / Area','Contact','Status'],requests.map(q=>[q.patient,q.group,q.units,esc(q.hospital)+' / '+esc(q.city),`<a href="tel:${esc(q.phone)}">${esc(q.phone)}</a>`,`<select onchange="setStatus(${q.id},this.value)"><option ${q.status==='Pending'?'selected':''}>Pending</option><option ${q.status==='Contacted'?'selected':''}>Contacted</option><option ${q.status==='Completed'?'selected':''}>Completed</option></select>`]))}
+function table(head,rows){if(!rows.length)return '<p class="muted">No records yet.</p>';return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function removeGroup(g){if(!confirm(g+' remove செய்யவா?'))return;groups=groups.filter(x=>x!==g);put('groups',groups);renderAdmin();renderPublic();toast('Blood group removed')}
+function submitRequest(){let patient=document.getElementById('patientName').value.trim(),group=document.getElementById('requestGroup').value,units=document.getElementById('units').value,hospital=document.getElementById('hospital').value.trim(),phone=document.getElementById('requestPhone').value.trim(),city=document.getElementById('requestCity').value.trim();if(!patient||!hospital||!phone||!city){toast('அனைத்து விவரங்களையும் நிரப்பவும்.');return}requests.push({id:Date.now(),email:current.email,patient,group,units,hospital,phone,city,status:'Pending'});put('requests',requests);toast('Request saved');renderMyRequests()}
+function renderMyRequests(){requests=get('requests',[]);let mine=requests.filter(q=>q.email===current.email);document.getElementById('myRequests').innerHTML=mine.length?mine.map(q=>`<p><b>${esc(q.patient)} · ${esc(q.group)}</b> — ${esc(q.hospital)} <span class="pill status">${esc(q.status)}</span></p>`).join(''):'<p class="muted">You have not submitted a request yet.</p>'}
+function setStatus(id,s){requests=get('requests',[]);let q=requests.find(x=>x.id===id);if(q)q.status=s;put('requests',requests);renderAdmin();toast('Status updated')}
+renderPublic();if(current&&current.email){renderDash()}else{goHome()}
+</script>
+</body></html>
